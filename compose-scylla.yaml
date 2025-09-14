@@ -1,0 +1,11 @@
+services:
+  scylla:
+    image: scylladb/scylla:2025.1
+    container_name: data-eng-scylla
+    ports:
+      - "9042:9042"
+    volumes:
+      - ./datasets-csv-pedidos/data/pedidos:/tmp/data/
+      - ./carregar_scylla.py:/app/carregar_scylla.py
+    command: --smp 2 --memory 2G --developer-mode 1
+    restart: always

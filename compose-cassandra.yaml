@@ -1,0 +1,12 @@
+services:
+  cassandra:
+    image: cassandra:5.0
+    container_name: data-eng-cassandra
+    ports:
+      - "9042:9042"
+    volumes:
+      - ./datasets-csv-pedidos/data/pedidos:/tmp/data/
+      - ./carregar_cassandra.py:/app/carregar_cassandra.py
+      - ./carregar_dummy.py:/app/carregar_dummy.py
+    restart: always
+
